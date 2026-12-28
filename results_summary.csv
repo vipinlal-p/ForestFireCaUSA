@@ -14,3 +14,6 @@ Extra Trees,Combined,"{'criterion': 'entropy', 'max_depth': 8, 'max_features': 4
 CatBoost,Optical,"{'depth': 5, 'iterations': 350, 'l2_leaf_reg': 5, 'learning_rate': 0.03, 'subsample': 0.85}",0.956,0.8847,0.41,0.9094,0.8685,0.9127,0.9104,0.95,0.92,0.93,0.85,0.9,0.875,0.9551,dNBR
 CatBoost,SAR,"{'depth': 2, 'iterations': 200, 'l2_leaf_reg': 1, 'learning_rate': 0.02, 'subsample': 0.7}",0.9539,0.8707,0.385,0.8952,0.8466,0.8941,0.8916,0.94,0.9,0.92,0.82,0.88,0.8496,0.9534,dRVI
 CatBoost,Combined,"{'depth': 5, 'iterations': 350, 'l2_leaf_reg': 15, 'learning_rate': 0.02, 'subsample': 1.0}",0.9722,0.8947,0.46,0.9192,0.8836,0.917,0.916,0.95,0.92,0.94,0.85,0.91,0.8816,0.971,dRVI
+ANN,Optical,"{'ann__activation': 'relu', 'ann__alpha': 0.01, 'ann__hidden_layer_sizes': (64, 32), 'ann__learning_rate_init': 0.003}",0.9592,0.8882,0.325,0.9105,0.8711,0.9083,0.9094,0.95,0.91,0.93,0.83,0.91,0.8708,0.9609,dNBR
+ANN,SAR,"{'ann__activation': 'relu', 'ann__alpha': 0.01, 'ann__hidden_layer_sizes': (32,), 'ann__learning_rate_init': 0.003}",0.9539,0.8698,0.38,0.8941,0.8453,0.8963,0.8917,0.94,0.91,0.92,0.83,0.88,0.8513,0.951,dRVI
+ANN,Combined,"{'ann__activation': 'tanh', 'ann__alpha': 0.01, 'ann__hidden_layer_sizes': (32,), 'ann__learning_rate_init': 0.003}",0.9733,0.8954,0.43,0.9181,0.8844,0.917,0.9231,0.97,0.9,0.94,0.83,0.94,0.8848,0.9726,dNBR

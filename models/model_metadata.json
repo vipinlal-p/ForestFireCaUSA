@@ -352,5 +352,81 @@
     "burned_f1": 0.8816,
     "test_roc_auc": 0.971,
     "top_feature_shap": "dRVI"
+  },
+  "ann_optical.joblib": {
+    "model": "ANN",
+    "block": "Optical",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI"
+    ],
+    "best_params": {
+      "ann__activation": "relu",
+      "ann__alpha": 0.01,
+      "ann__hidden_layer_sizes": [
+        64,
+        32
+      ],
+      "ann__learning_rate_init": 0.003
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.325,
+    "cv_roc_auc": 0.9592,
+    "test_accuracy": 0.9083,
+    "burned_f1": 0.8708,
+    "test_roc_auc": 0.9609,
+    "top_feature_shap": "dNBR"
+  },
+  "ann_sar.joblib": {
+    "model": "ANN",
+    "block": "SAR",
+    "features": [
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "ann__activation": "relu",
+      "ann__alpha": 0.01,
+      "ann__hidden_layer_sizes": [
+        32
+      ],
+      "ann__learning_rate_init": 0.003
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.38,
+    "cv_roc_auc": 0.9539,
+    "test_accuracy": 0.8963,
+    "burned_f1": 0.8513,
+    "test_roc_auc": 0.951,
+    "top_feature_shap": "dRVI"
+  },
+  "ann_combined.joblib": {
+    "model": "ANN",
+    "block": "Combined",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI",
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "ann__activation": "tanh",
+      "ann__alpha": 0.01,
+      "ann__hidden_layer_sizes": [
+        32
+      ],
+      "ann__learning_rate_init": 0.003
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.43,
+    "cv_roc_auc": 0.9733,
+    "test_accuracy": 0.917,
+    "burned_f1": 0.8848,
+    "test_roc_auc": 0.9726,
+    "top_feature_shap": "dNBR"
   }
 }
