@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Jupyter / library / editor temporary files
+.ipynb_checkpoints/
+catboost_info/
+.~lock.*
+
+# Legacy root model (superseded by models/)
+svm_3feature_model.joblib

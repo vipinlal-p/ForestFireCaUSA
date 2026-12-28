@@ -1,0 +1,356 @@
+{
+  "svm_optical.joblib": {
+    "model": "SVM",
+    "block": "Optical",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI"
+    ],
+    "best_params": {
+      "svm__C": 10,
+      "svm__gamma": 0.03,
+      "svm__kernel": "rbf"
+    },
+    "score_method": "decision_function",
+    "optimal_threshold": -0.43,
+    "cv_roc_auc": 0.9591,
+    "test_accuracy": 0.9105,
+    "burned_f1": 0.8735,
+    "test_roc_auc": 0.9585,
+    "top_feature_shap": "dNBR"
+  },
+  "svm_sar.joblib": {
+    "model": "SVM",
+    "block": "SAR",
+    "features": [
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "svm__C": 50,
+      "svm__gamma": 0.03,
+      "svm__kernel": "rbf"
+    },
+    "score_method": "decision_function",
+    "optimal_threshold": -0.38,
+    "cv_roc_auc": 0.9529,
+    "test_accuracy": 0.8897,
+    "burned_f1": 0.8439,
+    "test_roc_auc": 0.9553,
+    "top_feature_shap": "dRVI"
+  },
+  "svm_combined.joblib": {
+    "model": "SVM",
+    "block": "Combined",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI",
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "svm__C": 300,
+      "svm__gamma": 0.03,
+      "svm__kernel": "rbf"
+    },
+    "score_method": "decision_function",
+    "optimal_threshold": -0.17,
+    "cv_roc_auc": 0.9688,
+    "test_accuracy": 0.9181,
+    "burned_f1": 0.8865,
+    "test_roc_auc": 0.9704,
+    "top_feature_shap": "dNBR"
+  },
+  "random_forest_optical.joblib": {
+    "model": "Random Forest",
+    "block": "Optical",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI"
+    ],
+    "best_params": {
+      "criterion": "entropy",
+      "max_depth": 4,
+      "max_features": 3,
+      "min_samples_leaf": 12
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.355,
+    "cv_roc_auc": 0.9547,
+    "test_accuracy": 0.9138,
+    "burned_f1": 0.8783,
+    "test_roc_auc": 0.9565,
+    "top_feature_shap": "dNBR"
+  },
+  "random_forest_sar.joblib": {
+    "model": "Random Forest",
+    "block": "SAR",
+    "features": [
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "criterion": "entropy",
+      "max_depth": 6,
+      "max_features": 1,
+      "min_samples_leaf": 20
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.5,
+    "cv_roc_auc": 0.9526,
+    "test_accuracy": 0.8941,
+    "burned_f1": 0.8472,
+    "test_roc_auc": 0.9541,
+    "top_feature_shap": "dRVI"
+  },
+  "random_forest_combined.joblib": {
+    "model": "Random Forest",
+    "block": "Combined",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI",
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "criterion": "entropy",
+      "max_depth": 4,
+      "max_features": 3,
+      "min_samples_leaf": 8
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.465,
+    "cv_roc_auc": 0.9709,
+    "test_accuracy": 0.917,
+    "burned_f1": 0.882,
+    "test_roc_auc": 0.9701,
+    "top_feature_shap": "dNBR"
+  },
+  "xgboost_optical.joblib": {
+    "model": "XGBoost",
+    "block": "Optical",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI"
+    ],
+    "best_params": {
+      "colsample_bytree": 1.0,
+      "gamma": 1.5,
+      "learning_rate": 0.06,
+      "max_depth": 3,
+      "min_child_weight": 5,
+      "n_estimators": 200,
+      "subsample": 0.85
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.415,
+    "cv_roc_auc": 0.9545,
+    "test_accuracy": 0.9105,
+    "burned_f1": 0.8727,
+    "test_roc_auc": 0.9553,
+    "top_feature_shap": "dNBR"
+  },
+  "xgboost_sar.joblib": {
+    "model": "XGBoost",
+    "block": "SAR",
+    "features": [
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "colsample_bytree": 1.0,
+      "gamma": 1.2,
+      "learning_rate": 0.025,
+      "max_depth": 2,
+      "min_child_weight": 3,
+      "n_estimators": 200,
+      "subsample": 0.65
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.39,
+    "cv_roc_auc": 0.9533,
+    "test_accuracy": 0.8941,
+    "burned_f1": 0.8505,
+    "test_roc_auc": 0.9523,
+    "top_feature_shap": "dRVI"
+  },
+  "xgboost_combined.joblib": {
+    "model": "XGBoost",
+    "block": "Combined",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI",
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "colsample_bytree": 1.0,
+      "gamma": 1.5,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "min_child_weight": 14,
+      "n_estimators": 150,
+      "subsample": 0.8
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.43,
+    "cv_roc_auc": 0.9717,
+    "test_accuracy": 0.917,
+    "burned_f1": 0.882,
+    "test_roc_auc": 0.9699,
+    "top_feature_shap": "dNBR"
+  },
+  "extra_trees_optical.joblib": {
+    "model": "Extra Trees",
+    "block": "Optical",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI"
+    ],
+    "best_params": {
+      "criterion": "gini",
+      "max_depth": 8,
+      "max_features": 3,
+      "min_samples_leaf": 2
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.345,
+    "cv_roc_auc": 0.9563,
+    "test_accuracy": 0.9116,
+    "burned_f1": 0.8752,
+    "test_roc_auc": 0.9546,
+    "top_feature_shap": "dNBR"
+  },
+  "extra_trees_sar.joblib": {
+    "model": "Extra Trees",
+    "block": "SAR",
+    "features": [
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "criterion": "gini",
+      "max_depth": 6,
+      "max_features": 3,
+      "min_samples_leaf": 4
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.4,
+    "cv_roc_auc": 0.9542,
+    "test_accuracy": 0.8941,
+    "burned_f1": 0.8496,
+    "test_roc_auc": 0.9552,
+    "top_feature_shap": "dRVI"
+  },
+  "extra_trees_combined.joblib": {
+    "model": "Extra Trees",
+    "block": "Combined",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI",
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "criterion": "entropy",
+      "max_depth": 8,
+      "max_features": 4,
+      "min_samples_leaf": 1
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.445,
+    "cv_roc_auc": 0.9725,
+    "test_accuracy": 0.9159,
+    "burned_f1": 0.881,
+    "test_roc_auc": 0.9712,
+    "top_feature_shap": "dRVI"
+  },
+  "catboost_optical.joblib": {
+    "model": "CatBoost",
+    "block": "Optical",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI"
+    ],
+    "best_params": {
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 5,
+      "learning_rate": 0.03,
+      "subsample": 0.85
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.41,
+    "cv_roc_auc": 0.956,
+    "test_accuracy": 0.9127,
+    "burned_f1": 0.875,
+    "test_roc_auc": 0.9551,
+    "top_feature_shap": "dNBR"
+  },
+  "catboost_sar.joblib": {
+    "model": "CatBoost",
+    "block": "SAR",
+    "features": [
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "depth": 2,
+      "iterations": 200,
+      "l2_leaf_reg": 1,
+      "learning_rate": 0.02,
+      "subsample": 0.7
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.385,
+    "cv_roc_auc": 0.9539,
+    "test_accuracy": 0.8941,
+    "burned_f1": 0.8496,
+    "test_roc_auc": 0.9534,
+    "top_feature_shap": "dRVI"
+  },
+  "catboost_combined.joblib": {
+    "model": "CatBoost",
+    "block": "Combined",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI",
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "depth": 5,
+      "iterations": 350,
+      "l2_leaf_reg": 15,
+      "learning_rate": 0.02,
+      "subsample": 1.0
+    },
+    "score_method": "predict_proba[:, 1]",
+    "optimal_threshold": 0.46,
+    "cv_roc_auc": 0.9722,
+    "test_accuracy": 0.917,
+    "burned_f1": 0.8816,
+    "test_roc_auc": 0.971,
+    "top_feature_shap": "dRVI"
+  }
+}
