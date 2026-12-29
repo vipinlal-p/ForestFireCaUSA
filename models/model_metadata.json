@@ -2,94 +2,100 @@
   "svm_optical.joblib": {
     "model": "SVM",
     "block": "Optical",
+    "split": "70-30",
     "features": [
       "dNDVI",
       "dNBR",
       "dNDMI"
     ],
     "best_params": {
-      "svm__C": 10,
-      "svm__gamma": 0.03,
+      "svm__C": 100,
+      "svm__gamma": 0.01,
       "svm__kernel": "rbf"
     },
     "score_method": "decision_function",
-    "optimal_threshold": -0.43,
-    "cv_roc_auc": 0.9591,
-    "test_accuracy": 0.9105,
-    "burned_f1": 0.8735,
-    "test_roc_auc": 0.9585,
+    "optimal_threshold": -0.26,
+    "cv_roc_auc": 0.9818,
+    "test_accuracy": 0.9605,
+    "burned_f1": 0.9444,
+    "test_roc_auc": 0.987,
     "top_feature_shap": "dNBR"
   },
   "svm_sar.joblib": {
     "model": "SVM",
     "block": "SAR",
+    "split": "70-30",
     "features": [
-      "RBD_VV",
-      "RBD_VH",
-      "dRVI"
-    ],
-    "best_params": {
-      "svm__C": 50,
-      "svm__gamma": 0.03,
-      "svm__kernel": "rbf"
-    },
-    "score_method": "decision_function",
-    "optimal_threshold": -0.38,
-    "cv_roc_auc": 0.9529,
-    "test_accuracy": 0.8897,
-    "burned_f1": 0.8439,
-    "test_roc_auc": 0.9553,
-    "top_feature_shap": "dRVI"
-  },
-  "svm_combined.joblib": {
-    "model": "SVM",
-    "block": "Combined",
-    "features": [
-      "dNDVI",
-      "dNBR",
-      "dNDMI",
       "RBD_VV",
       "RBD_VH",
       "dRVI"
     ],
     "best_params": {
       "svm__C": 300,
-      "svm__gamma": 0.03,
+      "svm__gamma": 0.01,
       "svm__kernel": "rbf"
     },
     "score_method": "decision_function",
-    "optimal_threshold": -0.17,
-    "cv_roc_auc": 0.9688,
-    "test_accuracy": 0.9181,
-    "burned_f1": 0.8865,
-    "test_roc_auc": 0.9704,
+    "optimal_threshold": -0.07,
+    "cv_roc_auc": 0.9764,
+    "test_accuracy": 0.9527,
+    "burned_f1": 0.9318,
+    "test_roc_auc": 0.9803,
+    "top_feature_shap": "dRVI"
+  },
+  "svm_combined.joblib": {
+    "model": "SVM",
+    "block": "Combined",
+    "split": "70-30",
+    "features": [
+      "dNDVI",
+      "dNBR",
+      "dNDMI",
+      "RBD_VV",
+      "RBD_VH",
+      "dRVI"
+    ],
+    "best_params": {
+      "svm__C": 5,
+      "svm__coef0": 1.0,
+      "svm__degree": 2,
+      "svm__kernel": "poly"
+    },
+    "score_method": "decision_function",
+    "optimal_threshold": -0.25,
+    "cv_roc_auc": 0.9908,
+    "test_accuracy": 0.9706,
+    "burned_f1": 0.9586,
+    "test_roc_auc": 0.9933,
     "top_feature_shap": "dNBR"
   },
   "random_forest_optical.joblib": {
     "model": "Random Forest",
     "block": "Optical",
+    "split": "70-30",
     "features": [
       "dNDVI",
       "dNBR",
       "dNDMI"
     ],
     "best_params": {
-      "criterion": "entropy",
-      "max_depth": 4,
-      "max_features": 3,
-      "min_samples_leaf": 12
+      "criterion": "gini",
+      "max_depth": 6,
+      "max_features": 2,
+      "min_samples_leaf": 4
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.355,
-    "cv_roc_auc": 0.9547,
-    "test_accuracy": 0.9138,
-    "burned_f1": 0.8783,
-    "test_roc_auc": 0.9565,
+    "optimal_threshold": 0.635,
+    "cv_roc_auc": 0.9785,
+    "test_accuracy": 0.9551,
+    "burned_f1": 0.935,
+    "test_roc_auc": 0.9838,
     "top_feature_shap": "dNBR"
   },
   "random_forest_sar.joblib": {
     "model": "Random Forest",
     "block": "SAR",
+    "split": "70-30",
     "features": [
       "RBD_VV",
       "RBD_VH",
@@ -97,21 +103,22 @@
     ],
     "best_params": {
       "criterion": "entropy",
-      "max_depth": 6,
+      "max_depth": 4,
       "max_features": 1,
       "min_samples_leaf": 20
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.5,
-    "cv_roc_auc": 0.9526,
-    "test_accuracy": 0.8941,
-    "burned_f1": 0.8472,
-    "test_roc_auc": 0.9541,
+    "optimal_threshold": 0.505,
+    "cv_roc_auc": 0.9753,
+    "test_accuracy": 0.9527,
+    "burned_f1": 0.9318,
+    "test_roc_auc": 0.979,
     "top_feature_shap": "dRVI"
   },
   "random_forest_combined.joblib": {
     "model": "Random Forest",
     "block": "Combined",
+    "split": "70-30",
     "features": [
       "dNDVI",
       "dNBR",
@@ -124,19 +131,20 @@
       "criterion": "entropy",
       "max_depth": 4,
       "max_features": 3,
-      "min_samples_leaf": 8
+      "min_samples_leaf": 4
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.465,
-    "cv_roc_auc": 0.9709,
-    "test_accuracy": 0.917,
-    "burned_f1": 0.882,
-    "test_roc_auc": 0.9701,
-    "top_feature_shap": "dNBR"
+    "optimal_threshold": 0.45,
+    "cv_roc_auc": 0.9911,
+    "test_accuracy": 0.969,
+    "burned_f1": 0.9564,
+    "test_roc_auc": 0.993,
+    "top_feature_shap": "dRVI"
   },
   "xgboost_optical.joblib": {
     "model": "XGBoost",
     "block": "Optical",
+    "split": "70-30",
     "features": [
       "dNDVI",
       "dNBR",
@@ -146,47 +154,49 @@
       "colsample_bytree": 1.0,
       "gamma": 1.5,
       "learning_rate": 0.06,
-      "max_depth": 3,
+      "max_depth": 5,
       "min_child_weight": 5,
-      "n_estimators": 200,
+      "n_estimators": 300,
       "subsample": 0.85
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.415,
-    "cv_roc_auc": 0.9545,
-    "test_accuracy": 0.9105,
-    "burned_f1": 0.8727,
-    "test_roc_auc": 0.9553,
+    "optimal_threshold": 0.57,
+    "cv_roc_auc": 0.9789,
+    "test_accuracy": 0.9558,
+    "burned_f1": 0.9366,
+    "test_roc_auc": 0.9841,
     "top_feature_shap": "dNBR"
   },
   "xgboost_sar.joblib": {
     "model": "XGBoost",
     "block": "SAR",
+    "split": "70-30",
     "features": [
       "RBD_VV",
       "RBD_VH",
       "dRVI"
     ],
     "best_params": {
-      "colsample_bytree": 1.0,
-      "gamma": 1.2,
+      "colsample_bytree": 0.67,
+      "gamma": 0.5,
       "learning_rate": 0.025,
       "max_depth": 2,
       "min_child_weight": 3,
       "n_estimators": 200,
-      "subsample": 0.65
+      "subsample": 0.8
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.39,
-    "cv_roc_auc": 0.9533,
-    "test_accuracy": 0.8941,
-    "burned_f1": 0.8505,
-    "test_roc_auc": 0.9523,
+    "optimal_threshold": 0.375,
+    "cv_roc_auc": 0.9756,
+    "test_accuracy": 0.9535,
+    "burned_f1": 0.9338,
+    "test_roc_auc": 0.9775,
     "top_feature_shap": "dRVI"
   },
   "xgboost_combined.joblib": {
     "model": "XGBoost",
     "block": "Combined",
+    "split": "70-30",
     "features": [
       "dNDVI",
       "dNBR",
@@ -196,47 +206,49 @@
       "dRVI"
     ],
     "best_params": {
-      "colsample_bytree": 1.0,
+      "colsample_bytree": 0.7,
       "gamma": 1.5,
-      "learning_rate": 0.05,
-      "max_depth": 3,
+      "learning_rate": 0.03,
+      "max_depth": 2,
       "min_child_weight": 14,
       "n_estimators": 150,
       "subsample": 0.8
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.43,
-    "cv_roc_auc": 0.9717,
-    "test_accuracy": 0.917,
-    "burned_f1": 0.882,
-    "test_roc_auc": 0.9699,
-    "top_feature_shap": "dNBR"
+    "optimal_threshold": 0.54,
+    "cv_roc_auc": 0.9913,
+    "test_accuracy": 0.9698,
+    "burned_f1": 0.9575,
+    "test_roc_auc": 0.9928,
+    "top_feature_shap": "dRVI"
   },
   "extra_trees_optical.joblib": {
     "model": "Extra Trees",
     "block": "Optical",
+    "split": "70-30",
     "features": [
       "dNDVI",
       "dNBR",
       "dNDMI"
     ],
     "best_params": {
-      "criterion": "gini",
+      "criterion": "entropy",
       "max_depth": 8,
-      "max_features": 3,
+      "max_features": 2,
       "min_samples_leaf": 2
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.345,
-    "cv_roc_auc": 0.9563,
-    "test_accuracy": 0.9116,
-    "burned_f1": 0.8752,
-    "test_roc_auc": 0.9546,
+    "optimal_threshold": 0.36,
+    "cv_roc_auc": 0.9783,
+    "test_accuracy": 0.9489,
+    "burned_f1": 0.9284,
+    "test_roc_auc": 0.9847,
     "top_feature_shap": "dNBR"
   },
   "extra_trees_sar.joblib": {
     "model": "Extra Trees",
     "block": "SAR",
+    "split": "70-30",
     "features": [
       "RBD_VV",
       "RBD_VH",
@@ -244,21 +256,22 @@
     ],
     "best_params": {
       "criterion": "gini",
-      "max_depth": 6,
-      "max_features": 3,
-      "min_samples_leaf": 4
+      "max_depth": 8,
+      "max_features": 2,
+      "min_samples_leaf": 8
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.4,
-    "cv_roc_auc": 0.9542,
-    "test_accuracy": 0.8941,
-    "burned_f1": 0.8496,
-    "test_roc_auc": 0.9552,
+    "optimal_threshold": 0.425,
+    "cv_roc_auc": 0.9769,
+    "test_accuracy": 0.9504,
+    "burned_f1": 0.9283,
+    "test_roc_auc": 0.9807,
     "top_feature_shap": "dRVI"
   },
   "extra_trees_combined.joblib": {
     "model": "Extra Trees",
     "block": "Combined",
+    "split": "70-30",
     "features": [
       "dNDVI",
       "dNBR",
@@ -274,39 +287,41 @@
       "min_samples_leaf": 1
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.445,
-    "cv_roc_auc": 0.9725,
-    "test_accuracy": 0.9159,
-    "burned_f1": 0.881,
-    "test_roc_auc": 0.9712,
+    "optimal_threshold": 0.34,
+    "cv_roc_auc": 0.9912,
+    "test_accuracy": 0.9698,
+    "burned_f1": 0.9577,
+    "test_roc_auc": 0.9937,
     "top_feature_shap": "dRVI"
   },
   "catboost_optical.joblib": {
     "model": "CatBoost",
     "block": "Optical",
+    "split": "70-30",
     "features": [
       "dNDVI",
       "dNBR",
       "dNDMI"
     ],
     "best_params": {
-      "depth": 5,
+      "depth": 3,
       "iterations": 350,
-      "l2_leaf_reg": 5,
-      "learning_rate": 0.03,
-      "subsample": 0.85
+      "l2_leaf_reg": 15,
+      "learning_rate": 0.05,
+      "subsample": 1.0
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.41,
-    "cv_roc_auc": 0.956,
-    "test_accuracy": 0.9127,
-    "burned_f1": 0.875,
-    "test_roc_auc": 0.9551,
+    "optimal_threshold": 0.49,
+    "cv_roc_auc": 0.9784,
+    "test_accuracy": 0.9597,
+    "burned_f1": 0.9426,
+    "test_roc_auc": 0.9853,
     "top_feature_shap": "dNBR"
   },
   "catboost_sar.joblib": {
     "model": "CatBoost",
     "block": "SAR",
+    "split": "70-30",
     "features": [
       "RBD_VV",
       "RBD_VH",
@@ -320,16 +335,17 @@
       "subsample": 0.7
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.385,
-    "cv_roc_auc": 0.9539,
-    "test_accuracy": 0.8941,
-    "burned_f1": 0.8496,
-    "test_roc_auc": 0.9534,
+    "optimal_threshold": 0.58,
+    "cv_roc_auc": 0.9762,
+    "test_accuracy": 0.9512,
+    "burned_f1": 0.9295,
+    "test_roc_auc": 0.9803,
     "top_feature_shap": "dRVI"
   },
   "catboost_combined.joblib": {
     "model": "CatBoost",
     "block": "Combined",
+    "split": "70-30",
     "features": [
       "dNDVI",
       "dNBR",
@@ -339,23 +355,24 @@
       "dRVI"
     ],
     "best_params": {
-      "depth": 5,
-      "iterations": 350,
+      "depth": 4,
+      "iterations": 200,
       "l2_leaf_reg": 15,
       "learning_rate": 0.02,
       "subsample": 1.0
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.46,
-    "cv_roc_auc": 0.9722,
-    "test_accuracy": 0.917,
-    "burned_f1": 0.8816,
-    "test_roc_auc": 0.971,
+    "optimal_threshold": 0.415,
+    "cv_roc_auc": 0.9913,
+    "test_accuracy": 0.9698,
+    "burned_f1": 0.9575,
+    "test_roc_auc": 0.9936,
     "top_feature_shap": "dRVI"
   },
   "ann_optical.joblib": {
     "model": "ANN",
     "block": "Optical",
+    "split": "70-30",
     "features": [
       "dNDVI",
       "dNBR",
@@ -365,22 +382,22 @@
       "ann__activation": "relu",
       "ann__alpha": 0.01,
       "ann__hidden_layer_sizes": [
-        64,
-        32
+        64
       ],
       "ann__learning_rate_init": 0.003
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.325,
-    "cv_roc_auc": 0.9592,
-    "test_accuracy": 0.9083,
-    "burned_f1": 0.8708,
-    "test_roc_auc": 0.9609,
+    "optimal_threshold": 0.38,
+    "cv_roc_auc": 0.9817,
+    "test_accuracy": 0.9589,
+    "burned_f1": 0.9421,
+    "test_roc_auc": 0.9873,
     "top_feature_shap": "dNBR"
   },
   "ann_sar.joblib": {
     "model": "ANN",
     "block": "SAR",
+    "split": "70-30",
     "features": [
       "RBD_VV",
       "RBD_VH",
@@ -388,23 +405,25 @@
     ],
     "best_params": {
       "ann__activation": "relu",
-      "ann__alpha": 0.01,
+      "ann__alpha": 1.0,
       "ann__hidden_layer_sizes": [
+        64,
         32
       ],
       "ann__learning_rate_init": 0.003
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.38,
-    "cv_roc_auc": 0.9539,
-    "test_accuracy": 0.8963,
-    "burned_f1": 0.8513,
-    "test_roc_auc": 0.951,
+    "optimal_threshold": 0.31,
+    "cv_roc_auc": 0.976,
+    "test_accuracy": 0.9481,
+    "burned_f1": 0.9276,
+    "test_roc_auc": 0.9785,
     "top_feature_shap": "dRVI"
   },
   "ann_combined.joblib": {
     "model": "ANN",
     "block": "Combined",
+    "split": "70-30",
     "features": [
       "dNDVI",
       "dNBR",
@@ -415,18 +434,19 @@
     ],
     "best_params": {
       "ann__activation": "tanh",
-      "ann__alpha": 0.01,
+      "ann__alpha": 0.1,
       "ann__hidden_layer_sizes": [
-        32
+        32,
+        16
       ],
       "ann__learning_rate_init": 0.003
     },
     "score_method": "predict_proba[:, 1]",
-    "optimal_threshold": 0.43,
-    "cv_roc_auc": 0.9733,
-    "test_accuracy": 0.917,
-    "burned_f1": 0.8848,
-    "test_roc_auc": 0.9726,
+    "optimal_threshold": 0.345,
+    "cv_roc_auc": 0.9919,
+    "test_accuracy": 0.9729,
+    "burned_f1": 0.9622,
+    "test_roc_auc": 0.9939,
     "top_feature_shap": "dNBR"
   }
 }
